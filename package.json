@@ -1,0 +1,37 @@
+{
+  "name": "multigents",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "multigents": "./scripts/multigents.mjs"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "demo:decision-handoff": "node scripts/demo-decision-handoff.mjs"
+  },
+  "dependencies": {
+    "@xyflow/react": "latest",
+    "lucide-react": "latest",
+    "next": "latest",
+    "pg": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "@types/pg": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "eslint": "latest",
+    "eslint-config-next": "latest",
+    "typescript": "latest",
+    "vitest": "latest"
+  }
+}

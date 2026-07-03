@@ -1,0 +1,11 @@
+.next
+node_modules
+coverage
+dist
+vscode-extension/out
+.env
+.env.local
+.vercel
+*.tsbuildinfo
+playwright-report
+test-results

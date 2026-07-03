@@ -1,0 +1,11 @@
+{
+    "schema_version": 1,
+    "commit": "HEAD",
+    "indexed_at": "2026-07-03T11:18:03Z",
+    "project": "Users-appointy-Documents-multigents",
+    "nodes": 2792,
+    "edges": 5679,
+    "original_size": 7864320,
+    "compressed_size": 1339756,
+    "compression_level": 3
+}

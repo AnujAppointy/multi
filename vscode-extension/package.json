@@ -1,0 +1,90 @@
+{
+  "name": "multigents-vscode",
+  "displayName": "Multigents",
+  "description": "VS Code-first shared-context IDE surface for Multigents agents.",
+  "version": "0.1.0",
+  "private": true,
+  "publisher": "multigents",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:multigents.dashboard",
+    "onCommand:multigents.openDashboard",
+    "onCommand:multigents.quickActions",
+    "onCommand:multigents.setupWorkspace",
+    "onCommand:multigents.startLocalAgent",
+    "onCommand:multigents.runAgentWithTeamContext",
+    "onCommand:multigents.connectWorkspace",
+    "onCommand:multigents.registerAgent",
+    "onCommand:multigents.publishContext",
+    "onCommand:multigents.createHandoff",
+    "onCommand:multigents.runWithSharedContext",
+    "onCommand:multigents.runAgentTask",
+    "onCommand:multigents.refreshSharedContext",
+    "onCommand:multigents.openContextFile",
+    "onCommand:multigents.showTeamTimeline",
+    "onCommand:multigents.reviewProposedDiffs"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "multigents",
+          "title": "Multigents",
+          "icon": "resources/multigents.svg"
+        }
+      ]
+    },
+    "views": {
+      "multigents": [
+        {
+          "id": "multigents.dashboard",
+          "name": "Awareness",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      { "command": "multigents.openDashboard", "title": "Multigents: Open Awareness" },
+      { "command": "multigents.quickActions", "title": "Multigents: Quick Actions" },
+      { "command": "multigents.setupWorkspace", "title": "Multigents: Setup Workspace" },
+      { "command": "multigents.startLocalAgent", "title": "Multigents: Start Local Agent" },
+      { "command": "multigents.runAgentWithTeamContext", "title": "Multigents: Run Agent With Team Context" },
+      { "command": "multigents.connectWorkspace", "title": "Multigents: Connect Workspace" },
+      { "command": "multigents.registerAgent", "title": "Multigents: Register Agent" },
+      { "command": "multigents.publishContext", "title": "Multigents: Add Manual Team Note" },
+      { "command": "multigents.createHandoff", "title": "Multigents: Create Agent Handoff" },
+      { "command": "multigents.runWithSharedContext", "title": "Multigents: Run With Shared Context" },
+      { "command": "multigents.runAgentTask", "title": "Multigents: Run Agent Task" },
+      { "command": "multigents.refreshSharedContext", "title": "Multigents: Refresh Shared Context" },
+      { "command": "multigents.openContextFile", "title": "Multigents: Open Context File" },
+      { "command": "multigents.showTeamTimeline", "title": "Multigents: Show Team Timeline" },
+      { "command": "multigents.reviewProposedDiffs", "title": "Multigents: Review Proposed Diffs" }
+    ],
+    "configuration": {
+      "title": "Multigents",
+      "properties": {
+        "multigents.serverUrl": { "type": "string", "default": "http://localhost:3000" },
+        "multigents.workspaceId": { "type": "string", "default": "workspace-local-demo" },
+        "multigents.agentId": { "type": "string", "default": "" },
+        "multigents.provider": { "type": "string", "default": "codex" },
+        "multigents.commandTemplate": { "type": "string", "default": "codex exec --skip-git-repo-check {{prompt}}" },
+        "multigents.writeMode": { "type": "string", "enum": ["direct", "proposed"], "default": "direct" },
+        "multigents.contextFilePath": { "type": "string", "default": ".multigents/context.md" }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.0.0"
+  }
+}
